@@ -1,0 +1,28 @@
+name: Validate content
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that every subject file is valid JSON
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          files = sorted(pathlib.Path("app").rglob("*.json"))
+          bad = 0
+          for f in files:
+              try:
+                  json.loads(f.read_text(encoding="utf-8"))
+                  print(f"ok   {f}")
+              except Exception as e:
+                  bad += 1
+                  print(f"FAIL {f}: {e}")
+          print(f"{len(files) - bad}/{len(files)} files valid")
+          sys.exit(1 if bad else 0)
+          PY
