@@ -1,5 +1,7 @@
 # Study Quest 📚
 
+[![Validate content](https://github.com/malakabdelkhalek/study-quest/actions/workflows/validate-content.yml/badge.svg)](https://github.com/malakabdelkhalek/study-quest/actions/workflows/validate-content.yml)
+
 A single-file study app that teaches you **any university subject** with theory + practice, like a personal teacher.
 
 Built by Malak Abdelkhalek. Evolved from [PCAP-prep](https://github.com/malakabdelkhalek/PCAP-prep).
