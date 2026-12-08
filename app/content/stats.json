@@ -26,7 +26,8 @@
   "st.interp": "Linear interpolation",
   "st.t": "Student's t law",
   "st.density": "Density functions (k, P, E)",
-  "st.tut": "Exam methods"
+  "st.tut": "Exam methods",
+  "st.vf": "Vrai / Faux statements"
  },
  "chapters": [
   {
@@ -201,6 +202,11 @@
      "title": "Exam recipes — one page",
      "t": "st.tut",
      "html": "\n<div class=\"box heart\"><div class=\"t\">📌 Recipe A — normal probability</div><b>A. Probability for X ∼ N(μ, σ²)</b><br>1. law → 2. sentence → P(X…) → 3. z = (x − μ)/σ, 2 decimals → 4. R1–R5 to P(Z ≥ +) → 5. read, conclude in %.</div>\n<div class=\"box heart\"><div class=\"t\">📌 Recipe B — reverse</div><b>B. Unknown value (x, μ or σ) from a probability</b><br>1. standardize with the unknown inside → 2. sign of a with the sign table → 3. rewrite as P(Z ≥ positive) = p → 4. search p <b>inside</b> the table (closest) → 5. solve the equation.</div>\n<div class=\"box heart\"><div class=\"t\">📌 Recipe C — χ² / t</div><b>C. χ² or t probability</b><br>1. row = df → 2. turn into P(≥ positive) (t: symmetry allowed, χ²: only 1 −) → 3. find the value in the row; if between two, interpolate → 4. answer between the two column probabilities.</div>\n<div class=\"box trap\"><div class=\"t\">⚠️ Exam trap</div>Top 5 mistakes: σ² used as σ · forgetting \"1 −\" when the direction flips · using symmetry on χ² · reading χ² like the normal table (values vs probabilities) · an interpolated answer outside its two bounds.</div>"
+    },
+    {
+     "title": "Quiz 1 (Vrai/Faux) — corrected",
+     "t": "st.vf",
+     "html": "<p>A past TEK-UP quiz (2020–21). Each line: decide <b>Vrai</b> or <b>Faux</b>, and be able to say <i>why</i> in one line.</p><div style='overflow-x:auto'><table><tr><th>N°</th><th>Statement</th><th>Answer</th><th>Why</th></tr><tr><td>1</td><td>Ω discret si fini ou infini dénombrable</td><td><span class='g'>Vrai</span></td><td>definition</td></tr><tr><td>2</td><td>X, Y continues ⇒ Var(X+Y) = Var X + Var Y</td><td><span class='r'>Faux</span></td><td>needs <b>independence</b></td></tr><tr><td>3</td><td>X continue: P(X = a) = 0 seulement si a &gt; 0</td><td><span class='r'>Faux</span></td><td>P(X = a) = 0 for <b>all</b> a</td></tr><tr><td>4</td><td>graphe d'une densité toujours au-dessus de l'axe</td><td><span class='g'>Vrai</span></td><td>f(x) ≥ 0</td></tr><tr><td>5</td><td>f = ¾ − ¾x² sur [−1, 1] est une densité</td><td><span class='g'>Vrai</span></td><td>f ≥ 0 and ∫ = 3/2 − 1/2 = 1</td></tr><tr><td>6</td><td>triangle sommet (0, 1), base [−1, 1] est une densité</td><td><span class='g'>Vrai</span></td><td>area = ½·2·1 = 1</td></tr><tr><td>7</td><td>P(X ≥ μ) = ½</td><td><span class='g'>Vrai</span></td><td>symmetry about μ</td></tr><tr><td>8</td><td>P(−a ≤ Z ≤ a) = 1 + 2P(Z ≥ a)</td><td><span class='r'>Faux</span></td><td>1 <b>−</b> 2P(Z ≥ a)</td></tr><tr><td>9</td><td>P(Z ≤ −0.84) = 0.2 ⇒ P(Z ≥ −0.84) = 0.8</td><td><span class='g'>Vrai</span></td><td>1 − 0.2</td></tr><tr><td>10</td><td>Z = (X − μ)/σ²</td><td><span class='r'>Faux</span></td><td>divide by <b>σ</b></td></tr></table></div><div class=\"box heart\"><div class=\"t\">🧠 Vrai/Faux strategy</div>How to beat Vrai/Faux: hunt the <b>one wrong word</b>. Typical swaps: <b>σ ↔ σ²</b>, <b>+ ↔ −</b>, <b>≥ ↔ ≤</b>, <b>\"seulement\"</b> (only), missing <b>\"indépendantes\"</b>, <b>symmetric ↔ not symmetric</b> (χ²), <b>flatter ↔ less flat</b> (t).</div><div class=\"box trap\"><div class=\"t\">⚠️ Exam trap</div>If a statement gives a <b>probability above 1</b> or a <b>negative variance</b> (like 1 + 2P(…) or σ₁² − σ₂²), it is Faux immediately.</div>"
     }
    ]
   },
@@ -1586,6 +1592,523 @@
   },
   {
    "id": "sq70",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Un ensemble fondamental Ω est dit discret lorsque l'ensemble des résultats possibles est fini ou infini mais dénombrable.",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "Discrete = finite or countably infinite (you can number the outcomes 1, 2, 3, …)."
+  },
+  {
+   "id": "sq71",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si X et Y sont deux variables aléatoires continues alors Var(X + Y) = Var(X) + Var(Y).",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "Only true if X and Y are <b>independent</b>. Being continuous is not enough."
+  },
+  {
+   "id": "sq72",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si X et Y sont indépendantes alors Var(X + Y) = Var(X) + Var(Y).",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "Independence is exactly the condition needed."
+  },
+  {
+   "id": "sq73",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si X et Y sont indépendantes alors Var(X − Y) = Var(X) − Var(Y).",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "Var(X − Y) = Var(X) + (−1)²Var(Y) = Var(X) <b>+</b> Var(Y)."
+  },
+  {
+   "id": "sq74",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Lorsque X est une variable aléatoire continue, on a P(X = a) = 0 seulement lorsque a &gt; 0.",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "P(X = a) = 0 for <b>every</b> real a when X is continuous."
+  },
+  {
+   "id": "sq75",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si X est continue, P(X &lt; a) = P(X ≤ a).",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "The difference is P(X = a) = 0."
+  },
+  {
+   "id": "sq76",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Le graphique d'une fonction de densité de probabilité est toujours au-dessus de l'axe des abscisses.",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "f(x) ≥ 0 everywhere: never below the x-axis (it may touch it)."
+  },
+  {
+   "id": "sq77",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Une fonction de densité vérifie toujours f(x) ≤ 1.",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "A density can exceed 1: f(x) = 2 on [0, 0.5] has area 1. Only the <b>area</b> must be 1."
+  },
+  {
+   "id": "sq78",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>f(x) = ¾ − ¾x² si −1 ≤ x ≤ 1, 0 ailleurs, est une fonction de densité.",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "f ≥ 0 on [−1, 1] and ∫ = 3/2 − 1/2 = 1."
+  },
+  {
+   "id": "sq79",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>f(x) = x si −1 ≤ x ≤ 1, 0 ailleurs, est une fonction de densité.",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "f is negative on [−1, 0) (and ∫ = 0)."
+  },
+  {
+   "id": "sq80",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>f(x) = 2x si 0 ≤ x ≤ 1, 0 ailleurs, est une fonction de densité.",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "f ≥ 0 and ∫₀¹ 2x dx = 1."
+  },
+  {
+   "id": "sq81",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>f(x) = 3x² si 0 ≤ x ≤ 2, 0 ailleurs, est une fonction de densité.",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "∫₀² 3x² dx = 8 ≠ 1."
+  },
+  {
+   "id": "sq82",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>La fonction triangle de sommet (0 ; 1) et de base [−1 ; 1] est une fonction de densité.",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "f ≥ 0 and area = ½ × 2 × 1 = 1."
+  },
+  {
+   "id": "sq83",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>La fonction triangle de sommet (0 ; 2) et de base [−1 ; 1] est une fonction de densité.",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "Area = ½ × 2 × 2 = 2 ≠ 1."
+  },
+  {
+   "id": "sq84",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>f(x) = k(7 − x) sur [2 ; 4] est une densité pour k = 1/8.",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "∫₂⁴(7 − x)dx = 8, so k = 1/8 (Tutorial 1, Ex 1)."
+  },
+  {
+   "id": "sq85",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>E(aX + b) = a·E(X) + b.",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "Expectation is linear."
+  },
+  {
+   "id": "sq86",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Var(aX + b) = a·Var(X) + b.",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "Var(aX + b) = <b>a²</b>Var(X); the constant b disappears."
+  },
+  {
+   "id": "sq87",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si X ∼ N(μ<sub>X</sub>, σ²<sub>X</sub>) alors P(X ≥ μ<sub>X</sub>) = ½.",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "The bell is symmetric about μ: half the area on each side."
+  },
+  {
+   "id": "sq88",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si Z ∼ N(0, 1) alors P(−a ≤ Z ≤ a) = 1 + 2·P(Z ≥ a).",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "It is 1 <b>−</b> 2·P(Z ≥ a): the whole bell minus two equal tails. (1 + … would exceed 1!)"
+  },
+  {
+   "id": "sq89",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si Z ∼ N(0, 1) alors P(−a ≤ Z ≤ a) = 1 − 2·P(Z ≥ a).",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "Remove the two symmetric tails."
+  },
+  {
+   "id": "sq90",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si Z ∼ N(0, 1) et P(Z ≤ −0.84) = 0.2 alors P(Z ≥ −0.84) = 0.8.",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "Direction flips → 1 − 0.2. (Table: P(Z ≥ 0.84) = 0.20045 ≈ 0.2.)"
+  },
+  {
+   "id": "sq91",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si Z ∼ N(0, 1) et P(Z ≤ −0.84) = 0.2 alors P(Z ≥ 0.84) = 0.8.",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "Symmetry (R3): P(Z ≥ 0.84) = P(Z ≤ −0.84) = 0.2."
+  },
+  {
+   "id": "sq92",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Pour transformer X ∼ N(μ<sub>X</sub>, σ²<sub>X</sub>) en Z ∼ N(0, 1), il faut que Z = (X − μ<sub>X</sub>)/σ²<sub>X</sub>.",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "Divide by <b>σ<sub>X</sub></b>, not σ²<sub>X</sub>."
+  },
+  {
+   "id": "sq93",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si X ∼ N(5, 4) alors l'écart-type de X vaut 4.",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "4 is the variance; σ = 2."
+  },
+  {
+   "id": "sq94",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>La densité de N(μ, σ²) atteint son maximum en x = μ, et ce maximum vaut 1/(σ√(2π)).",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "Property P4."
+  },
+  {
+   "id": "sq95",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si Z ∼ N(0, 1), P(Z ≤ −a) = 1 − P(Z ≥ a) pour a ≥ 0.",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "Sign flip only → mirror: P(Z ≤ −a) = P(Z ≥ a)."
+  },
+  {
+   "id": "sq96",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si Z ∼ N(0, 1), P(Z ≥ −a) = 1 − P(Z ≥ a) pour a ≥ 0.",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "Rule R4: mirror + complement."
+  },
+  {
+   "id": "sq97",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si P(Z ≥ a) &gt; 0.5 alors a &gt; 0.",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "More than half on the right means you stand left of 0: a &lt; 0."
+  },
+  {
+   "id": "sq98",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si P(Z ≤ a) = 0.3 alors a &lt; 0.",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "Form ≤ with a probability &lt; 0.5 ⇒ a &lt; 0."
+  },
+  {
+   "id": "sq99",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si X₁ ∼ N(μ₁, σ₁²) et X₂ ∼ N(μ₂, σ₂²) sont indépendantes alors X₁ − X₂ ∼ N(μ₁ − μ₂, σ₁² − σ₂²).",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "The variances add: N(μ₁ − μ₂, σ₁² <b>+</b> σ₂²)."
+  },
+  {
+   "id": "sq100",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si X ∼ N(1, 4) alors 2X + 3 ∼ N(5, 16).",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "Mean 2·1 + 3 = 5, variance 2²·4 = 16."
+  },
+  {
+   "id": "sq101",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Une variable normale ne prend que des valeurs positives.",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "X ∈ ℝ."
+  },
+  {
+   "id": "sq102",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si Z ∼ N(0, 1) alors P(Z ≥ 0) = 0.5.",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "Symmetry about 0."
+  },
+  {
+   "id": "sq103",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Quand σ augmente, la courbe de Gauss devient plus haute et plus étroite.",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "It becomes <b>lower and wider</b> (peak 1/(σ√2π) decreases)."
+  },
+  {
+   "id": "sq104",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si W ∼ χ²(k), W peut prendre des valeurs négatives.",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "A sum of squares: W ≥ 0."
+  },
+  {
+   "id": "sq105",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si W ∼ χ²(k) alors E(W) = k et Var(W) = 2k.",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "\"k and double-k\"."
+  },
+  {
+   "id": "sq106",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>La loi du Khi-deux est symétrique.",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "It is right-skewed (positive asymmetry)."
+  },
+  {
+   "id": "sq107",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si W ∼ χ²(k) alors P(W ≤ −a) = P(W ≥ a).",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "No symmetry for χ²; P(W ≤ −a) = 0 for a &gt; 0."
+  },
+  {
+   "id": "sq108",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Lorsque k → +∞, la loi χ²(k) tend vers une loi normale.",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "Property P2."
+  },
+  {
+   "id": "sq109",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si Z ∼ N(0, 1) alors Z² ∼ χ²(1).",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "One squared standard normal."
+  },
+  {
+   "id": "sq110",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si Z ∼ N(0, 1) et W ∼ χ²(k) sont indépendantes, T = Z/√(W/k) suit une loi de Student à k dl.",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "Definition of t(k)."
+  },
+  {
+   "id": "sq111",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si T ∼ t(k) avec k &gt; 2 alors Var(T) = k/(k − 2).",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "Always &gt; 1: heavier tails than Z."
+  },
+  {
+   "id": "sq112",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si T ∼ t(k) alors E(T) = 1.",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "E(T) = 0 (k &gt; 1), by symmetry about 0."
+  },
+  {
+   "id": "sq113",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>La densité de Student est moins aplatie que celle de N(0, 1).",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "It is <b>flatter</b> with heavier tails."
+  },
+  {
+   "id": "sq114",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Lorsque k → +∞, la loi de Student t(k) tend vers N(0, 1).",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "Property P3 — see the ∞ row of the table."
+  },
+  {
+   "id": "sq115",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Si T ∼ t(k) alors P(T ≤ −a) = P(T ≥ a).",
+   "code": null,
+   "ok": "Vrai",
+   "bad": [
+    "Faux"
+   ],
+   "why": "t is symmetric about 0, like Z."
+  },
+  {
+   "id": "sq116",
+   "t": "st.vf",
+   "q": "<b>Vrai ou Faux ?</b><br>Dans la table du Khi-deux, les valeurs à l'intérieur de la table sont des probabilités.",
+   "code": null,
+   "ok": "Faux",
+   "bad": [
+    "Vrai"
+   ],
+   "why": "Inside = values of W; probabilities are on the first row (opposite of the normal table)."
+  },
+  {
+   "id": "sq117",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(Z ≤ −1.68) = ?",
    "code": null,
@@ -1598,7 +2121,7 @@
    "why": "R3: = P(Z ≥ a), read directly (no \"1 −\")."
   },
   {
-   "id": "sq71",
+   "id": "sq118",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(Z ≤ 0.33) = ?",
    "code": null,
@@ -1611,7 +2134,7 @@
    "why": "R2: 1 − P(Z ≥ a)."
   },
   {
-   "id": "sq72",
+   "id": "sq119",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(Z ≥ −0.11) = ?",
    "code": null,
@@ -1624,7 +2147,7 @@
    "why": "R4: 1 − P(Z ≥ a)."
   },
   {
-   "id": "sq73",
+   "id": "sq120",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(1.94 ≤ Z ≤ 2.44) = ?",
    "code": null,
@@ -1637,7 +2160,7 @@
    "why": "R5: P(Z ≥ a) − P(Z ≥ b)."
   },
   {
-   "id": "sq74",
+   "id": "sq121",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(−0.67 ≤ Z ≤ 0.87) = ?",
    "code": null,
@@ -1650,7 +2173,7 @@
    "why": "1 − (left tail) − (right tail) = 1 − P(Z ≥ a) − P(Z ≥ b)."
   },
   {
-   "id": "sq75",
+   "id": "sq122",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(Z ≤ −0.40) = ?",
    "code": null,
@@ -1663,7 +2186,7 @@
    "why": "R3: = P(Z ≥ a), read directly (no \"1 −\")."
   },
   {
-   "id": "sq76",
+   "id": "sq123",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(Z ≤ 1.93) = ?",
    "code": null,
@@ -1676,7 +2199,7 @@
    "why": "R2: 1 − P(Z ≥ a)."
   },
   {
-   "id": "sq77",
+   "id": "sq124",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(Z ≥ −0.31) = ?",
    "code": null,
@@ -1689,7 +2212,7 @@
    "why": "R4: 1 − P(Z ≥ a)."
   },
   {
-   "id": "sq78",
+   "id": "sq125",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(1.78 ≤ Z ≤ 1.98) = ?",
    "code": null,
@@ -1702,7 +2225,7 @@
    "why": "R5: P(Z ≥ a) − P(Z ≥ b)."
   },
   {
-   "id": "sq79",
+   "id": "sq126",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(−1.56 ≤ Z ≤ 1.38) = ?",
    "code": null,
@@ -1715,7 +2238,7 @@
    "why": "1 − (left tail) − (right tail) = 1 − P(Z ≥ a) − P(Z ≥ b)."
   },
   {
-   "id": "sq80",
+   "id": "sq127",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(Z ≤ −0.13) = ?",
    "code": null,
@@ -1728,7 +2251,7 @@
    "why": "R3: = P(Z ≥ a), read directly (no \"1 −\")."
   },
   {
-   "id": "sq81",
+   "id": "sq128",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(Z ≤ 0.12) = ?",
    "code": null,
@@ -1741,7 +2264,7 @@
    "why": "R2: 1 − P(Z ≥ a)."
   },
   {
-   "id": "sq82",
+   "id": "sq129",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(Z ≥ −0.28) = ?",
    "code": null,
@@ -1754,7 +2277,7 @@
    "why": "R4: 1 − P(Z ≥ a)."
   },
   {
-   "id": "sq83",
+   "id": "sq130",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(0.60 ≤ Z ≤ 0.95) = ?",
    "code": null,
@@ -1767,7 +2290,7 @@
    "why": "R5: P(Z ≥ a) − P(Z ≥ b)."
   },
   {
-   "id": "sq84",
+   "id": "sq131",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(−1.34 ≤ Z ≤ 1.84) = ?",
    "code": null,
@@ -1780,7 +2303,7 @@
    "why": "1 − (left tail) − (right tail) = 1 − P(Z ≥ a) − P(Z ≥ b)."
   },
   {
-   "id": "sq85",
+   "id": "sq132",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(Z ≤ −1.48) = ?",
    "code": null,
@@ -1793,7 +2316,7 @@
    "why": "R3: = P(Z ≥ a), read directly (no \"1 −\")."
   },
   {
-   "id": "sq86",
+   "id": "sq133",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(Z ≤ 0.55) = ?",
    "code": null,
@@ -1806,7 +2329,7 @@
    "why": "R2: 1 − P(Z ≥ a)."
   },
   {
-   "id": "sq87",
+   "id": "sq134",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(Z ≥ −1.88) = ?",
    "code": null,
@@ -1819,7 +2342,7 @@
    "why": "R4: 1 − P(Z ≥ a)."
   },
   {
-   "id": "sq88",
+   "id": "sq135",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(1.71 ≤ Z ≤ 2.51) = ?",
    "code": null,
@@ -1832,7 +2355,7 @@
    "why": "R5: P(Z ≥ a) − P(Z ≥ b)."
   },
   {
-   "id": "sq89",
+   "id": "sq136",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(−0.61 ≤ Z ≤ 1.44) = ?",
    "code": null,
@@ -1845,7 +2368,7 @@
    "why": "1 − (left tail) − (right tail) = 1 − P(Z ≥ a) − P(Z ≥ b)."
   },
   {
-   "id": "sq90",
+   "id": "sq137",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(Z ≤ −1.55) = ?",
    "code": null,
@@ -1858,7 +2381,7 @@
    "why": "R3: = P(Z ≥ a), read directly (no \"1 −\")."
   },
   {
-   "id": "sq91",
+   "id": "sq138",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(Z ≤ 0.76) = ?",
    "code": null,
@@ -1871,7 +2394,7 @@
    "why": "R2: 1 − P(Z ≥ a)."
   },
   {
-   "id": "sq92",
+   "id": "sq139",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(Z ≥ −2.12) = ?",
    "code": null,
@@ -1884,7 +2407,7 @@
    "why": "R4: 1 − P(Z ≥ a)."
   },
   {
-   "id": "sq93",
+   "id": "sq140",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(2.27 ≤ Z ≤ 2.47) = ?",
    "code": null,
@@ -1897,7 +2420,7 @@
    "why": "R5: P(Z ≥ a) − P(Z ≥ b)."
   },
   {
-   "id": "sq94",
+   "id": "sq141",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(−1.99 ≤ Z ≤ 0.70) = ?",
    "code": null,
@@ -1910,7 +2433,7 @@
    "why": "1 − (left tail) − (right tail) = 1 − P(Z ≥ a) − P(Z ≥ b)."
   },
   {
-   "id": "sq95",
+   "id": "sq142",
    "t": "st.ztable",
    "q": "Z ∼ N(0,1). P(Z ≤ −1.83) = ?",
    "code": null,
@@ -1923,7 +2446,7 @@
    "why": "R3: = P(Z ≥ a), read directly (no \"1 −\")."
   },
   {
-   "id": "sq96",
+   "id": "sq143",
    "t": "st.std",
    "q": "X ∼ N(170, 8²). P(X ≥ 186) = ?",
    "code": null,
@@ -1936,7 +2459,7 @@
    "why": "z = (186 − 170)/8 = 2.00 → read P(Z ≥ 2.00). (Wrong options: forgetting the rule, dividing by σ², or 0.5 − p.)"
   },
   {
-   "id": "sq97",
+   "id": "sq144",
    "t": "st.std",
    "q": "X ∼ N(60, 5²). P(X ≤ 52) = ?",
    "code": null,
@@ -1949,7 +2472,7 @@
    "why": "z = (52 − 60)/5 = -1.60 → R3 → P(Z ≥ 1.60). (Wrong options: forgetting the rule, dividing by σ², or 0.5 − p.)"
   },
   {
-   "id": "sq98",
+   "id": "sq145",
    "t": "st.std",
    "q": "X ∼ N(500, 40²). P(X ≥ 562) = ?",
    "code": null,
@@ -1962,7 +2485,7 @@
    "why": "z = (562 − 500)/40 = 1.55 → read P(Z ≥ 1.55). (Wrong options: forgetting the rule, dividing by σ², or 0.5 − p.)"
   },
   {
-   "id": "sq99",
+   "id": "sq146",
    "t": "st.std",
    "q": "X ∼ N(12, 2²). P(X ≥ 15.4) = ?",
    "code": null,
@@ -1975,7 +2498,7 @@
    "why": "z = (15.4 − 12)/2 = 1.70 → read P(Z ≥ 1.70). (Wrong options: forgetting the rule, dividing by σ², or 0.5 − p.)"
   },
   {
-   "id": "sq100",
+   "id": "sq147",
    "t": "st.std",
    "q": "X ∼ N(80, 10²). P(X ≤ 66) = ?",
    "code": null,
@@ -1988,7 +2511,7 @@
    "why": "z = (66 − 80)/10 = -1.40 → R3 → P(Z ≥ 1.40). (Wrong options: forgetting the rule, dividing by σ², or 0.5 − p.)"
   },
   {
-   "id": "sq101",
+   "id": "sq148",
    "t": "st.chi2",
    "q": "W ∼ χ²(5). P(W ≥ 11.07) = ?",
    "code": null,
@@ -2001,7 +2524,7 @@
    "why": "Row 5: 11.07 sits under α = 0.05."
   },
   {
-   "id": "sq102",
+   "id": "sq149",
    "t": "st.chi2",
    "q": "W ∼ χ²(10). P(W ≥ 23.21) = ?",
    "code": null,
@@ -2014,7 +2537,7 @@
    "why": "Row 10: 23.21 sits under α = 0.01."
   },
   {
-   "id": "sq103",
+   "id": "sq150",
    "t": "st.chi2",
    "q": "W ∼ χ²(20). P(W ≥ 28.41) = ?",
    "code": null,
@@ -2027,7 +2550,7 @@
    "why": "Row 20: 28.41 sits under α = 0.1."
   },
   {
-   "id": "sq104",
+   "id": "sq151",
    "t": "st.chi2",
    "q": "W ∼ χ²(25). P(W ≥ 40.65) = ?",
    "code": null,
@@ -2040,7 +2563,7 @@
    "why": "Row 25: 40.65 sits under α = 0.025."
   },
   {
-   "id": "sq105",
+   "id": "sq152",
    "t": "st.chi2",
    "q": "W ∼ χ²(8). P(W ≥ 2.73) = ?",
    "code": null,
@@ -2053,7 +2576,7 @@
    "why": "Row 8: 2.73 sits under α = 0.95."
   },
   {
-   "id": "sq106",
+   "id": "sq153",
    "t": "st.chi2",
    "q": "W ∼ χ²(30). P(W ≥ 29.34) = ?",
    "code": null,
@@ -2066,7 +2589,7 @@
    "why": "Row 30: 29.34 sits under α = 0.5."
   },
   {
-   "id": "sq107",
+   "id": "sq154",
    "t": "st.chi2",
    "q": "W ∼ χ²(4). P(W ≤ 9.49) = ?",
    "code": null,
@@ -2079,7 +2602,7 @@
    "why": "R1: 1 − P(W ≥ value). No symmetry for χ²."
   },
   {
-   "id": "sq108",
+   "id": "sq155",
    "t": "st.chi2",
    "q": "W ∼ χ²(12). P(W ≤ 18.55) = ?",
    "code": null,
@@ -2092,7 +2615,7 @@
    "why": "R1: 1 − P(W ≥ value). No symmetry for χ²."
   },
   {
-   "id": "sq109",
+   "id": "sq156",
    "t": "st.chi2",
    "q": "W ∼ χ²(16). P(W ≤ 32.00) = ?",
    "code": null,
@@ -2105,7 +2628,7 @@
    "why": "R1: 1 − P(W ≥ value). No symmetry for χ²."
   },
   {
-   "id": "sq110",
+   "id": "sq157",
    "t": "st.chi2",
    "q": "W ∼ χ²(9). P(W ≤ 19.02) = ?",
    "code": null,
@@ -2118,7 +2641,7 @@
    "why": "R1: 1 − P(W ≥ value). No symmetry for χ²."
   },
   {
-   "id": "sq111",
+   "id": "sq158",
    "t": "st.chi2",
    "q": "W ∼ χ²(6). Find c such that P(W ≥ c) = 0.05.",
    "code": null,
@@ -2131,7 +2654,7 @@
    "why": "Row 6, column 0.05."
   },
   {
-   "id": "sq112",
+   "id": "sq159",
    "t": "st.chi2",
    "q": "W ∼ χ²(14). Find c such that P(W ≥ c) = 0.025.",
    "code": null,
@@ -2144,7 +2667,7 @@
    "why": "Row 14, column 0.025."
   },
   {
-   "id": "sq113",
+   "id": "sq160",
    "t": "st.chi2",
    "q": "W ∼ χ²(22). Find c such that P(W ≥ c) = 0.1.",
    "code": null,
@@ -2157,7 +2680,7 @@
    "why": "Row 22, column 0.1."
   },
   {
-   "id": "sq114",
+   "id": "sq161",
    "t": "st.t",
    "q": "T ∼ t(5). P(T ≤ −2.015) = ?",
    "code": null,
@@ -2170,7 +2693,7 @@
    "why": "R3: = P(T ≥ value), read in the table."
   },
   {
-   "id": "sq115",
+   "id": "sq162",
    "t": "st.t",
    "q": "T ∼ t(15). P(T ≤ −2.131) = ?",
    "code": null,
@@ -2183,7 +2706,7 @@
    "why": "R3: = P(T ≥ value), read in the table."
   },
   {
-   "id": "sq116",
+   "id": "sq163",
    "t": "st.t",
    "q": "T ∼ t(24). P(T ≤ −2.492) = ?",
    "code": null,
@@ -2196,7 +2719,7 @@
    "why": "R3: = P(T ≥ value), read in the table."
   },
   {
-   "id": "sq117",
+   "id": "sq164",
    "t": "st.t",
    "q": "T ∼ t(8). P(T ≤ −1.397) = ?",
    "code": null,
@@ -2209,7 +2732,7 @@
    "why": "R3: = P(T ≥ value), read in the table."
   },
   {
-   "id": "sq118",
+   "id": "sq165",
    "t": "st.t",
    "q": "T ∼ t(6). P(T ≥ −1.943) = ?",
    "code": null,
@@ -2222,7 +2745,7 @@
    "why": "R4: 1 − P(T ≥ value)."
   },
   {
-   "id": "sq119",
+   "id": "sq166",
    "t": "st.t",
    "q": "T ∼ t(20). P(T ≥ −2.086) = ?",
    "code": null,
@@ -2235,7 +2758,7 @@
    "why": "R4: 1 − P(T ≥ value)."
   },
   {
-   "id": "sq120",
+   "id": "sq167",
    "t": "st.t",
    "q": "T ∼ t(13). P(T ≥ −1.350) = ?",
    "code": null,
@@ -2248,7 +2771,7 @@
    "why": "R4: 1 − P(T ≥ value)."
   },
   {
-   "id": "sq121",
+   "id": "sq168",
    "t": "st.interp",
    "q": "χ²(12): P(X ≥ 10.22) ≈ ? (Tutorial Ex 4.1)",
    "code": null,
@@ -2261,7 +2784,7 @@
    "why": "Row 12: 8.44 (0.75) and 11.34 (0.50)."
   },
   {
-   "id": "sq122",
+   "id": "sq169",
    "t": "st.interp",
    "q": "χ²(12): P(X ≤ 5) ≈ ? (Tutorial Ex 4.3)",
    "code": null,
@@ -2274,7 +2797,7 @@
    "why": "1 − P(X ≥ 5); P(X ≥ 5) ≈ 0.957 by interpolation between 4.40 and 5.23."
   },
   {
-   "id": "sq123",
+   "id": "sq170",
    "t": "st.interp",
    "q": "t(10): P(X ≥ 2) ≈ ? (Tutorial Ex 4.2)",
    "code": null,
@@ -2287,7 +2810,7 @@
    "why": "Between 1.812 (0.05) and 2.228 (0.025)."
   },
   {
-   "id": "sq124",
+   "id": "sq171",
    "t": "st.interp",
    "q": "t(20): P(X ≤ −1.5) ≈ ? (Tutorial Ex 4.4)",
    "code": null,
@@ -3653,6 +4176,30 @@
      },
      "n": 10,
      "pass": 0.7
+    }
+   ]
+  },
+  {
+   "title": "Vrai / Faux drill",
+   "sub": "quiz-style statements, hunt the wrong word",
+   "tasks": [
+    {
+     "k": "read",
+     "label": "Read Quiz 1 corrected",
+     "ch": "ch5",
+     "from": 5,
+     "to": 5
+    },
+    {
+     "k": "quiz",
+     "label": "Vrai/Faux: 20 statements",
+     "pick": {
+      "ts": [
+       "st.vf"
+      ]
+     },
+     "n": 20,
+     "pass": 0.8
     }
    ]
   },

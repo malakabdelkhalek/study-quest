@@ -431,6 +431,22 @@ ch6 = [
    html_table(["df \\ α"] + [str(a) for a in TA], trows)),
 ]
 
+quiz1 = [(1, "Ω discret si fini ou infini dénombrable", "Vrai", "definition"),
+ (2, "X, Y continues ⇒ Var(X+Y) = Var X + Var Y", "Faux", "needs <b>independence</b>"),
+ (3, "X continue: P(X = a) = 0 seulement si a &gt; 0", "Faux", "P(X = a) = 0 for <b>all</b> a"),
+ (4, "graphe d'une densité toujours au-dessus de l'axe", "Vrai", "f(x) ≥ 0"),
+ (5, "f = ¾ − ¾x² sur [−1, 1] est une densité", "Vrai", "f ≥ 0 and ∫ = 3/2 − 1/2 = 1"),
+ (6, "triangle sommet (0, 1), base [−1, 1] est une densité", "Vrai", "area = ½·2·1 = 1"),
+ (7, "P(X ≥ μ) = ½", "Vrai", "symmetry about μ"),
+ (8, "P(−a ≤ Z ≤ a) = 1 + 2P(Z ≥ a)", "Faux", "1 <b>−</b> 2P(Z ≥ a)"),
+ (9, "P(Z ≤ −0.84) = 0.2 ⇒ P(Z ≥ −0.84) = 0.8", "Vrai", "1 − 0.2"),
+ (10, "Z = (X − μ)/σ²", "Faux", "divide by <b>σ</b>")]
+ch5.append(L("Quiz 1 (Vrai/Faux) — corrected", "st.vf",
+ "<p>A past TEK-UP quiz (2020–21). Each line: decide <b>Vrai</b> or <b>Faux</b>, and be able to say <i>why</i> in one line.</p>" +
+ html_table(["N°", "Statement", "Answer", "Why"], [[n, st, f"<span class='{'g' if a == 'Vrai' else 'r'}'>{a}</span>", w] for n, st, a, w in quiz1]) +
+ heart("How to beat Vrai/Faux: hunt the <b>one wrong word</b>. Typical swaps: <b>σ ↔ σ²</b>, <b>+ ↔ −</b>, <b>≥ ↔ ≤</b>, <b>\"seulement\"</b> (only), missing <b>\"indépendantes\"</b>, <b>symmetric ↔ not symmetric</b> (χ²), <b>flatter ↔ less flat</b> (t).", "🧠 Vrai/Faux strategy") +
+ trap("If a statement gives a <b>probability above 1</b> or a <b>negative variance</b> (like 1 + 2P(…) or σ₁² − σ₂²), it is Faux immediately.")))
+
 chapters = [
  {"id": "ch1", "num": 1, "title": "The Normal law N(μ, σ²)", "lessons": ch1},
  {"id": "ch2", "num": 2, "title": "Reading the N(0,1) table", "lessons": ch2},
@@ -450,6 +466,7 @@ topics = {
  "st.t": "Student's t law",
  "st.density": "Density functions (k, P, E)",
  "st.tut": "Exam methods",
+ "st.vf": "Vrai / Faux statements",
 }
 
 # ================================================================ flashcards
@@ -501,7 +518,7 @@ mcq = []
 
 def add(t, q, ok, bad, why):
     ok = str(ok); bad = [str(b) for b in bad]
-    assert len(bad) == 3 and ok not in bad and len(set(bad)) == 3, (q, ok, bad)
+    assert len(bad) in (1, 3) and ok not in bad and len(set(bad)) == len(bad), (q, ok, bad)
     mcq.append({"id": f"sq{len(mcq)}", "t": t, "q": q, "code": None, "ok": ok, "bad": bad, "why": why})
 
 
@@ -576,6 +593,60 @@ add("st.density", "Same density: P(X &gt; 3) = ?", f"{ex1_p:.4f}", ["0.5625", "0
 add("st.density", "Same density: E[X] = ?", "35/12 ≈ 2.917", ["3", "35/8", "2.5"], "(1/8)∫₂⁴ x(7 − x)dx = 70/24. It's below 3 because f is larger near 2.")
 add("st.density", "For a density f, E[X] = …", "∫ x f(x) dx", ["∫ f(x) dx", "∫ x² f(x) dx", "f(μ)"], "")
 add("st.tut", "Most common exam error with X ∼ N(μ, σ²)?", "dividing by σ² instead of σ", ["adding 1 to every probability", "using χ² tables", "forgetting that μ &gt; 0"], "Check whether you were given the variance or the standard deviation.")
+
+
+# --- Vrai / Faux bank (style of TEK-UP Quiz 1)
+VF = [
+ ("Un ensemble fondamental Ω est dit discret lorsque l'ensemble des résultats possibles est fini ou infini mais dénombrable.", True, "Discrete = finite or countably infinite (you can number the outcomes 1, 2, 3, …)."),
+ ("Si X et Y sont deux variables aléatoires continues alors Var(X + Y) = Var(X) + Var(Y).", False, "Only true if X and Y are <b>independent</b>. Being continuous is not enough."),
+ ("Si X et Y sont indépendantes alors Var(X + Y) = Var(X) + Var(Y).", True, "Independence is exactly the condition needed."),
+ ("Si X et Y sont indépendantes alors Var(X − Y) = Var(X) − Var(Y).", False, "Var(X − Y) = Var(X) + (−1)²Var(Y) = Var(X) <b>+</b> Var(Y)."),
+ ("Lorsque X est une variable aléatoire continue, on a P(X = a) = 0 seulement lorsque a &gt; 0.", False, "P(X = a) = 0 for <b>every</b> real a when X is continuous."),
+ ("Si X est continue, P(X &lt; a) = P(X ≤ a).", True, "The difference is P(X = a) = 0."),
+ ("Le graphique d'une fonction de densité de probabilité est toujours au-dessus de l'axe des abscisses.", True, "f(x) ≥ 0 everywhere: never below the x-axis (it may touch it)."),
+ ("Une fonction de densité vérifie toujours f(x) ≤ 1.", False, "A density can exceed 1: f(x) = 2 on [0, 0.5] has area 1. Only the <b>area</b> must be 1."),
+ ("f(x) = ¾ − ¾x² si −1 ≤ x ≤ 1, 0 ailleurs, est une fonction de densité.", True, "f ≥ 0 on [−1, 1] and ∫ = 3/2 − 1/2 = 1."),
+ ("f(x) = x si −1 ≤ x ≤ 1, 0 ailleurs, est une fonction de densité.", False, "f is negative on [−1, 0) (and ∫ = 0)."),
+ ("f(x) = 2x si 0 ≤ x ≤ 1, 0 ailleurs, est une fonction de densité.", True, "f ≥ 0 and ∫₀¹ 2x dx = 1."),
+ ("f(x) = 3x² si 0 ≤ x ≤ 2, 0 ailleurs, est une fonction de densité.", False, "∫₀² 3x² dx = 8 ≠ 1."),
+ ("La fonction triangle de sommet (0 ; 1) et de base [−1 ; 1] est une fonction de densité.", True, "f ≥ 0 and area = ½ × 2 × 1 = 1."),
+ ("La fonction triangle de sommet (0 ; 2) et de base [−1 ; 1] est une fonction de densité.", False, "Area = ½ × 2 × 2 = 2 ≠ 1."),
+ ("f(x) = k(7 − x) sur [2 ; 4] est une densité pour k = 1/8.", True, "∫₂⁴(7 − x)dx = 8, so k = 1/8 (Tutorial 1, Ex 1)."),
+ ("E(aX + b) = a·E(X) + b.", True, "Expectation is linear."),
+ ("Var(aX + b) = a·Var(X) + b.", False, "Var(aX + b) = <b>a²</b>Var(X); the constant b disappears."),
+ ("Si X ∼ N(μ<sub>X</sub>, σ²<sub>X</sub>) alors P(X ≥ μ<sub>X</sub>) = ½.", True, "The bell is symmetric about μ: half the area on each side."),
+ ("Si Z ∼ N(0, 1) alors P(−a ≤ Z ≤ a) = 1 + 2·P(Z ≥ a).", False, "It is 1 <b>−</b> 2·P(Z ≥ a): the whole bell minus two equal tails. (1 + … would exceed 1!)"),
+ ("Si Z ∼ N(0, 1) alors P(−a ≤ Z ≤ a) = 1 − 2·P(Z ≥ a).", True, "Remove the two symmetric tails."),
+ ("Si Z ∼ N(0, 1) et P(Z ≤ −0.84) = 0.2 alors P(Z ≥ −0.84) = 0.8.", True, "Direction flips → 1 − 0.2. (Table: P(Z ≥ 0.84) = 0.20045 ≈ 0.2.)"),
+ ("Si Z ∼ N(0, 1) et P(Z ≤ −0.84) = 0.2 alors P(Z ≥ 0.84) = 0.8.", False, "Symmetry (R3): P(Z ≥ 0.84) = P(Z ≤ −0.84) = 0.2."),
+ ("Pour transformer X ∼ N(μ<sub>X</sub>, σ²<sub>X</sub>) en Z ∼ N(0, 1), il faut que Z = (X − μ<sub>X</sub>)/σ²<sub>X</sub>.", False, "Divide by <b>σ<sub>X</sub></b>, not σ²<sub>X</sub>."),
+ ("Si X ∼ N(5, 4) alors l'écart-type de X vaut 4.", False, "4 is the variance; σ = 2."),
+ ("La densité de N(μ, σ²) atteint son maximum en x = μ, et ce maximum vaut 1/(σ√(2π)).", True, "Property P4."),
+ ("Si Z ∼ N(0, 1), P(Z ≤ −a) = 1 − P(Z ≥ a) pour a ≥ 0.", False, "Sign flip only → mirror: P(Z ≤ −a) = P(Z ≥ a)."),
+ ("Si Z ∼ N(0, 1), P(Z ≥ −a) = 1 − P(Z ≥ a) pour a ≥ 0.", True, "Rule R4: mirror + complement."),
+ ("Si P(Z ≥ a) &gt; 0.5 alors a &gt; 0.", False, "More than half on the right means you stand left of 0: a &lt; 0."),
+ ("Si P(Z ≤ a) = 0.3 alors a &lt; 0.", True, "Form ≤ with a probability &lt; 0.5 ⇒ a &lt; 0."),
+ ("Si X₁ ∼ N(μ₁, σ₁²) et X₂ ∼ N(μ₂, σ₂²) sont indépendantes alors X₁ − X₂ ∼ N(μ₁ − μ₂, σ₁² − σ₂²).", False, "The variances add: N(μ₁ − μ₂, σ₁² <b>+</b> σ₂²)."),
+ ("Si X ∼ N(1, 4) alors 2X + 3 ∼ N(5, 16).", True, "Mean 2·1 + 3 = 5, variance 2²·4 = 16."),
+ ("Une variable normale ne prend que des valeurs positives.", False, "X ∈ ℝ."),
+ ("Si Z ∼ N(0, 1) alors P(Z ≥ 0) = 0.5.", True, "Symmetry about 0."),
+ ("Quand σ augmente, la courbe de Gauss devient plus haute et plus étroite.", False, "It becomes <b>lower and wider</b> (peak 1/(σ√2π) decreases)."),
+ ("Si W ∼ χ²(k), W peut prendre des valeurs négatives.", False, "A sum of squares: W ≥ 0."),
+ ("Si W ∼ χ²(k) alors E(W) = k et Var(W) = 2k.", True, "\"k and double-k\"."),
+ ("La loi du Khi-deux est symétrique.", False, "It is right-skewed (positive asymmetry)."),
+ ("Si W ∼ χ²(k) alors P(W ≤ −a) = P(W ≥ a).", False, "No symmetry for χ²; P(W ≤ −a) = 0 for a &gt; 0."),
+ ("Lorsque k → +∞, la loi χ²(k) tend vers une loi normale.", True, "Property P2."),
+ ("Si Z ∼ N(0, 1) alors Z² ∼ χ²(1).", True, "One squared standard normal."),
+ ("Si Z ∼ N(0, 1) et W ∼ χ²(k) sont indépendantes, T = Z/√(W/k) suit une loi de Student à k dl.", True, "Definition of t(k)."),
+ ("Si T ∼ t(k) avec k &gt; 2 alors Var(T) = k/(k − 2).", True, "Always &gt; 1: heavier tails than Z."),
+ ("Si T ∼ t(k) alors E(T) = 1.", False, "E(T) = 0 (k &gt; 1), by symmetry about 0."),
+ ("La densité de Student est moins aplatie que celle de N(0, 1).", False, "It is <b>flatter</b> with heavier tails."),
+ ("Lorsque k → +∞, la loi de Student t(k) tend vers N(0, 1).", True, "Property P3 — see the ∞ row of the table."),
+ ("Si T ∼ t(k) alors P(T ≤ −a) = P(T ≥ a).", True, "t is symmetric about 0, like Z."),
+ ("Dans la table du Khi-deux, les valeurs à l'intérieur de la table sont des probabilités.", False, "Inside = values of W; probabilities are on the first row (opposite of the normal table)."),
+]
+for stmt, ans, why in VF:
+    add("st.vf", f"<b>Vrai ou Faux ?</b><br>{stmt}", "Vrai" if ans else "Faux", ["Faux" if ans else "Vrai"], why)
 
 # --- generated numeric drills (all from the tables)
 rnd = random.Random(42)
@@ -830,6 +901,9 @@ missions = [
    {"k": "read", "label": "Read the 5 solutions", "ch": "ch5", "from": 0, "to": 4},
    {"k": "boards", "label": "Teacher mode: Nova", "ids": ["st7"]},
    {"k": "quiz", "label": "Quiz: 10 questions", "pick": {"ts": ["st.density", "st.std", "st.interp", "st.tut"]}, "n": 10, "pass": .7}]},
+ {"title": "Vrai / Faux drill", "sub": "quiz-style statements, hunt the wrong word", "tasks": [
+   {"k": "read", "label": "Read Quiz 1 corrected", "ch": "ch5", "from": 5, "to": 5},
+   {"k": "quiz", "label": "Vrai/Faux: 20 statements", "pick": {"ts": ["st.vf"]}, "n": 20, "pass": .8}]},
  {"title": "Mock test", "sub": "30 mixed questions, timed", "tasks": [{"k": "mock", "label": "Mock test: 30 questions"}]},
  {"title": "Fix weak spots", "sub": "drill what the mock showed", "tasks": [
    {"k": "weak", "label": "Weak-spot drill: 15 questions", "n": 15, "pass": .7},
