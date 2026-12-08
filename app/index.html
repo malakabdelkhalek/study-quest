@@ -998,6 +998,8 @@ function diagram(D, seed, timeline) {
     else if (k === "text") { const [, x, y, s, col, size, anchor] = it; txt(x, y, s, col, size || 16, "", anchor || "middle"); }
     else if (k === "ctext") { const [, x, y, s, col, size] = it; txt(x, y, s, col, size || 16, "mono"); }
     else if (k === "circle") { const [, cx, cy, rx, ry, col] = it; path(sketchEllipse(R, cx, cy, rx, ry), col, .45); }
+    else if (k === "curve") { const [, d, col] = it; path([d], col, .7); } // free sketched path, e.g. a bell curve
+    else if (k === "area") { const [, d, col] = it; svg += `<path class="fade" d="${esc(d)}" fill="${cv(col)}" fill-opacity=".28" stroke="none" style="--t:${t.toFixed(2)}s"/>`; t += .15; } // shaded region
     else if (k === "num") { const [, cx, cy, n, col] = it; svg += `<circle class="fade" cx="${cx}" cy="${cy}" r="11" fill="var(--paper)" style="--t:${t.toFixed(2)}s"/>`; path(sketchEllipse(R, cx, cy, 11, 11), col, .25); txt(cx, cy + 1, n, col, 15); }
   }
   timeline.t = t;

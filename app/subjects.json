@@ -28,5 +28,15 @@
     "examFormat": "Practical TPs · Power Query · DAX · Reports",
     "color": "orange",
     "description": "Microsoft Power BI — data import, Power Query, DAX, visualizations"
+  },
+  {
+    "id": "stats",
+    "name": "Statistical Inference",
+    "icon": "🔔",
+    "type": "theory",
+    "examDate": "",
+    "examFormat": "Written test · Normal, χ², Student · tables provided",
+    "color": "purple",
+    "description": "Ch. 1 — Normal, Chi-square and Student laws (TEK-UP)"
   }
 ]

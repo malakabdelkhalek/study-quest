@@ -11,6 +11,7 @@ Built by Malak Abdelkhalek. Evolved from [PCAP-prep](https://github.com/malakabd
 |---------|--------|
 | 🐍 PCAP — Python | ✅ Full content |
 | 🦄 Django | 🚧 Content coming (Stage 2) |
+| 🔔 Statistical Inference — Ch.1 Normal / χ² / Student | ✅ Full content |
 
 ## Features
 - **Welcome screen** — greets you by name, shows streak + XP, one card per subject with progress % and days to exam
@@ -67,3 +68,9 @@ python3 explain.py      # → app/explain.json
 python3 boards.py       # → app/boards.json
 python3 make_content.py # → app/content.json  (then copy to app/content/pcap.json)
 ```
+
+## Build Statistics content
+```bash
+python3 build/stats.py   # → app/content/stats.json (numbers from build/stats_tables.json)
+```
+`curve` and `area` diagram items draw sketched curves / shaded regions on teacher boards.
