@@ -910,11 +910,279 @@ missions = [
    {"k": "review", "label": "Redo your mistakes", "n": 15}]},
 ]
 
+# ================================================================ CHAPTER 2 — SAMPLING DISTRIBUTION
+# (spliced into stats.py before `content = {`)
+pop = [8, 3, 6, 11]
+mu4 = sum(pop) / 4
+var4 = sum(x * x for x in pop) / 4 - mu4 ** 2
+means = [(a + b) / 2 for a in pop for b in pop]
+from collections import Counter
+cnt = sorted(Counter(means).items())
+EXb = sum(means) / 16
+VXb = sum(m * m for m in means) / 16 - EXb ** 2
+e1_p = zt(2.00)
+e2_z = round(2 / math.sqrt(40 / 36), 2); e2_p = zt(e2_z)
+e3_t = (188 - 185) / math.sqrt(60 / 20); e3_p = .05  # row 19: 1.729 → 0.05
+v_y = 50 * 112.66 / 100; v_p = 1 - .25
+pr_s = math.sqrt(.03 * .97 / 300)
+pr_z1, pr_z2 = round(-.01 / pr_s, 2), round(.005 / pr_s, 2)
+pr_p = 1 - zt(-pr_z1) - zt(pr_z2)
+td1_s = 3 / 10
+td1_za, td1_zb = round(.5 / td1_s, 2), round(.9 / td1_s, 2)
+td1_a = zt(td1_za); td1_b = zt(td1_za) - zt(td1_zb)
+td2_s = math.sqrt(.52 * .48 / 400)
+td2_z = round(.02 / td2_s, 2); td2_a = 1 - 2 * zt(td2_z)
+td2_zb = round(.03 / td2_s, 2); td2_b = zt(td2_zb)
+
+decision = html_table(["n", "Law of X", "σ²", "Law of X̄", "Reduced law"], [
+ ["n ≥ 30", "any", "<b>known</b>", "N(μ, σ²/n)", "(X̄ − μ)/(σ/√n) ∼ <b>N(0,1)</b>"],
+ ["n ≥ 30", "any", "<b>unknown</b>", "N(μ, s²/n)", "(X̄ − μ)/(s/√n) ∼ <b>N(0,1)</b>"],
+ ["n &lt; 30", "any (not normal)", "—", "<span class='r'>unknown</span>", "no result"],
+ ["n &lt; 30", "<b>normal</b>", "<b>known</b>", "N(μ, σ²/n)", "(X̄ − μ)/(σ/√n) ∼ <b>N(0,1)</b>"],
+ ["n &lt; 30", "<b>normal</b>", "<b>unknown</b>", "—", "(X̄ − μ)/(s/√n) ∼ <b>t(n − 1) dl</b>"]])
+
+c2a = [
+ L("1. Why sample? Census vs sampling", "st.samp", f"""
+<p>We want a characteristic of a <b>population</b> (average salary, unemployment rate…) but the population is too big → we <b>estimate</b> it from a smaller <b>sample</b>.</p>
+<ul><li><b>Exhaustive method (census):</b> every individual of the population is studied.</li>
+<li><b>Sampling:</b> only a fraction (a sample) is studied.</li></ul>
+<h3>4 reasons to sample</h3>
+<ol><li>the population is <b>infinite</b></li><li><b>cost</b> savings</li><li>the test is <b>destructive</b> (you can't crash-test every car)</li><li>get the information <b>fast</b></li></ol>
+{heart("🧠 <b>I-C-D-F</b>: Infinite · Cost · Destructive · Fast")}
+<p style="font-style:italic">« Estimer ne coûte presque rien, estimer incorrectement coûte cher. »</p>"""),
+
+ L("2. Random vs non-random sampling", "st.samp", f"""
+<ul><li><b>Non-random (non-probabilistic):</b> the analyst <b>chooses</b> the units using experience, the ones he thinks represent the population.</li>
+<li><b>Random (probabilistic):</b> chosen by a probability mechanism, so we know <b>in advance</b> the (non-zero) probability that any individual is included.</li></ul>
+{heart("<b>Simple random sampling</b> (the only one in this course): every individual has the <b>same probability</b> of being selected. A table of random numbers is often used.")}"""),
+
+ L("3. With vs without replacement", "st.samp", f"""
+<table><tr><th></th><th>With replacement (avec remise)</th><th>Without replacement (sans remise)</th></tr>
+<tr><td>French name</td><td><b>non exhaustif</b></td><td><b>exhaustif</b></td></tr>
+<tr><td>How</td><td>n successive draws, individual put back each time</td><td>n draws not put back, or n taken at once</td></tr>
+<tr><td>Same individual twice?</td><td>yes</td><td>no, at most once</td></tr>
+<tr><td>Number of samples of size n (population N)</td><td><b>N<sup>n</sup></b></td><td><b>A<sup>n</sup><sub>N</sub> = N!/(N − n)!</b></td></tr></table>
+{ex("N = 4 students, n = 2: with replacement 4² = <b>16</b> samples; without replacement 4!/2! = <b>12</b> samples.")}
+{trap("The names are counter-intuitive: <b>avec remise = NON exhaustif</b>, <b>sans remise = exhaustif</b>. 🧠 \"Exhaustif\" = you exhaust (use up) the population, nobody goes back.")}"""),
+
+ L("4. Parameters and the 3 sample random variables", "st.samp", f"""
+<p><b>Parameter</b> = a characteristic measure computed on the <b>population</b>. Three are estimated in this chapter:</p>
+<table><tr><th>Parameter (population)</th><th>Random variable (samples)</th><th>Realisation (one sample)</th></tr>
+<tr><td>mean <b>μ<sub>X</sub></b></td><td><b>X̄</b> sample mean (moyenne empirique)</td><td>x̄ = (1/n) Σ x<sub>i</sub></td></tr>
+<tr><td>variance <b>σ²<sub>X</sub></b></td><td><b>S²</b> sample variance (variance empirique)</td><td>s² = <b>1/(n − 1)</b> Σ (x<sub>i</sub> − x̄)²</td></tr>
+<tr><td>proportion <b>p</b></td><td><b>P̂</b> sample proportion</td><td>p̂ = k/n (k = individuals with the characteristic)</td></tr></table>
+{heart("Each sample gives a different x̄, s², p̂ → so <b>X̄, S², P̂ are random variables</b>. Their probability laws are the <b>sampling distributions</b>.<br>Greek letters (μ, σ², p) = population, fixed. Latin letters (x̄, s², p̂) = sample, they change.")}
+{trap("s² divides by <b>n − 1</b>, not n. (That's what makes S² unbiased, see the variance lesson.)")}"""),
+]
+
+c2b = [
+ L("1. E(X̄) and Var(X̄)", "st.mean", f"""
+{heart('<p style="text-align:center;font-size:20px">E(X̄) = μ<sub>X</sub>    Var(X̄) = σ²<sub>X</sub> / n</p>🧠 The average of the averages is the true mean; averages are <b>n times less spread</b> than single values.')}
+<ul><li>Standard deviation of X̄ (the <b>standard error</b>): σ<sub>X̄</sub> = σ<sub>X</sub>/<b>√n</b>.</li>
+<li>Bigger sample → smaller Var(X̄) → x̄ closer to μ. That's why big samples are precise.</li></ul>
+{trap("Var(X̄) = σ²/<b>n</b>, but when you standardize you divide by σ/<b>√n</b>. Don't mix the two.")}"""),
+
+ L("2. The 4-students example (slides 20–22)", "st.mean", f"""
+<p>Study times: A = 8, B = 3, C = 6, D = 11 hours. Samples of size 2, <b>with replacement</b>.</p>
+{ex(f"<b>1) Population:</b> μ = 28/4 = <b>{mu4:g}</b> · σ² = (8² + 3² + 6² + 11²)/4 − 7² = 57.5 − 49 = <b>{var4:g}</b>")}
+<p><b>2) All 4² = 16 samples</b> and their means (AA → 8, AB → 5.5, …, DD → 11). Grouping the 16 means:</p>
+{html_table(["x̄", "frequency", "P(X̄ = x̄)"], [[f"{m:g}", c, f"{c/16:g}"] for m, c in cnt] + [["Total", 16, 1]])}
+{ex(f"E(X̄) = Σ x̄·P = 3×0.0625 + 4.5×0.125 + … + 11×0.0625 = <b>{EXb:g}</b> = μ ✓<br>Var(X̄) = Σ x̄²·P − 7² = {VXb + 49:g} − 49 = <b>{VXb:g}</b> = 8.5/2 = σ²/n ✓")}
+{heart("This example <b>verifies</b> the two formulas by brute force. On a test: list samples → table of x̄ with probabilities → E and Var like any discrete variable.")}"""),
+
+ L("3. Which law for X̄? The decision table", "st.mean", f"""
+<p>Slide 23 (with replacement or infinite population). Ask <b>two questions</b>: <b>n ≥ 30?</b> and <b>σ² known?</b></p>
+{decision}
+{heart("🧠 <b>\"Small and unknown → t\"</b>: Student only when <b>n &lt; 30</b>, <b>X normal</b>, <b>σ² unknown</b>. Then dl = <b>n − 1</b>.<br>Every other usable case → <b>N(0,1)</b>. If σ² is unknown, put <b>s</b> where σ was.")}
+{trap("n ≥ 30 → the law of X doesn't matter (\"quelconque\"): the Central Limit Theorem makes X̄ normal. n &lt; 30 → X <b>must</b> be normal, otherwise the law of X̄ is unknown.")}"""),
+
+ L("4. Examples 1, 2, 3 (slides 24–26)", "st.mean", f"""
+{ex(f"<b>Ex 1 — σ² known.</b> X ∼ N(170, 25), n = 25. P(X̄ ≥ 172)?<br>X̄ ∼ N(170, 25/25 = 1) → P(Z ≥ (172 − 170)/√1) = P(Z ≥ 2) = <b>{e1_p:.3f}</b>")}
+{ex(f"<b>Ex 2 — σ² unknown, n = 36 ≥ 30.</b> μ = 185, s² = 40. P(X̄ ≥ 187)?<br>X̄ ∼ N(185, 40/36 = 1.11) → z = (187 − 185)/√1.11 = {e2_z:.2f} → P(Z ≥ {e2_z:.2f}) = <b>{e2_p:.3f}</b>")}
+{ex(f"<b>Ex 3 — σ² unknown, n = 20 &lt; 30, X normal.</b> μ = 185, s² = 60. P(X̄ ≥ 188)?<br>T = (X̄ − 185)/(s/√n) ∼ t(19) · s/√n = √60/√20 = √3 ≈ 1.73<br>t = (188 − 185)/1.73 ≈ 1.73 → row 19: 1.729 is in column 0.05 → P(T ≥ 1.73) ≈ <b>0.05</b>")}
+{heart("Method: <b>1</b> read n, σ² known?, X normal? → <b>2</b> pick the line of the table → <b>3</b> standardize with σ/√n or s/√n → <b>4</b> Z table or t table (dl = n − 1).")}"""),
+]
+
+c2c = [
+ L("1. Sampling distribution of the variance S²", "st.var2", f"""
+{heart('<p style="text-align:center;font-size:19px">E(S²) = σ²<sub>X</sub></p>We say S² is an <b>unbiased estimator</b> (estimateur sans biais) of σ²<sub>X</sub>. That\'s why s² divides by n − 1.')}
+<ul><li>Var(S²) general formula (with β₂ = μ₄/σ⁴) is rarely used.</li>
+<li>If X is <b>normal</b>: <b>Var(S²) ≃ 2σ⁴/(n − 1)</b> (formula 2bis).</li></ul>
+{heart('<p style="text-align:center;font-size:20px">Y = (n − 1)S² / σ²<sub>X</sub>  ∼  χ²(n − 1) dl</p>Theorem: valid when <b>X ∼ N(μ, σ²)</b>.', "📌 Learn by heart — theorem")}
+{trap("The chi-square has <b>n − 1</b> dl, and you multiply by (n − 1), then divide by the <b>population</b> variance σ², not s².")}"""),
+
+ L("2. Variance exercise (slide 29)", "st.var2", f"""
+<p>Heights X ∼ N(175, 100), n = 51. P(S² ≤ 112.66)?</p>
+{ex(f"Multiply both sides by (n − 1)/σ² = 50/100:<br>P(S² ≤ 112.66) = P((n−1)S²/σ² ≤ 50×112.66/100) = P(Y ≤ {v_y:.2f}), Y ∼ χ²(50)<br>= 1 − P(Y ≥ {v_y:.2f}) → row 50: 56.33 is in column 0.25 → 1 − 0.25 = <b>{v_p:.2f}</b>")}
+{heart("Method for S²: <b>(n − 1)/σ²</b> on both sides → Y ∼ χ²(n − 1) → χ² table (remember: only \"1 −\", no symmetry).")}"""),
+
+ L("3. Sampling distribution of a proportion P̂", "st.prop", f"""
+{heart('<p style="text-align:center;font-size:19px">E(P̂) = p    Var(P̂) = p(1 − p)/n</p>')}
+{heart('If <b>n ≥ 30</b>, <b>np ≥ 5</b> and <b>n(1 − p) ≥ 5</b> (with replacement):<p style="text-align:center;font-size:19px">P̂ ∼ N( p , p(1 − p)/n )  →  Z = (P̂ − p)/√(p(1−p)/n) ∼ N(0,1)</p>', "📌 Learn by heart — normal approximation")}
+{trap("Always <b>check the 3 conditions</b> first and write them on your copy (teachers give points for it).<br>Divide by √(p(1−p)/n), not by p(1−p)/n.")}"""),
+
+ L("4. Defective nails (slide 32)", "st.prop", f"""
+<p>p = 3 % defective, n = 300, with replacement. P(0.02 ≤ P̂ ≤ 0.035)?</p>
+{ex(f"Conditions: n = 300 ≥ 30 ✓ · np = 9 ≥ 5 ✓ · n(1 − p) = 291 ≥ 5 ✓<br>P̂ ∼ N(0.03, 0.03×0.97/300 = 0.000097), σ = √0.000097 ≈ {pr_s:.5f}<br>z₁ = (0.02 − 0.03)/{pr_s:.5f} ≈ {pr_z1:.2f} · z₂ = (0.035 − 0.03)/{pr_s:.5f} ≈ {pr_z2:.2f}<br>P(−1.02 ≤ Z ≤ 0.51) = 1 − P(Z ≥ 1.02) − P(Z ≥ 0.51) = 1 − {zt(1.02):.3f} − {zt(.51):.3f} = <b>{pr_p:.3f}</b>")}"""),
+]
+
+c2d = [
+ L("TD2 Ex 1 — grades", "st.mean", f"""
+<p>Population: μ = 12, σ = 3 (large population). Samples of n = 100, with replacement.</p>
+{ex(f"<b>1) Law of X̄:</b> n = 100 ≥ 30, σ known → X̄ ∼ N(12, 3²/100) = <b>N(12, 0.09)</b>, σ<sub>X̄</sub> = 3/√100 = <b>0.3</b>")}
+{ex(f"<b>2a) P(X̄ &gt; 12.5)</b> = P(Z &gt; 0.5/0.3) = P(Z &gt; {td1_za:.2f}) = <b>{f5(td1_a)}</b>")}
+{ex(f"<b>2b) P(12.5 ≤ X̄ ≤ 12.9)</b> = P({td1_za:.2f} ≤ Z ≤ {td1_zb:.2f}) = P(Z ≥ {td1_za:.2f}) − P(Z ≥ {td1_zb:.2f}) = {f5(zt(td1_za))} − {f5(zt(td1_zb))} = <b>{f5(td1_b)}</b>")}
+{trap("Given: standard deviation 3 → σ² = 9. Var(X̄) = 9/100 = 0.09 and σ<sub>X̄</sub> = 0.3. Divide by 0.3, not 0.09.")}"""),
+
+ L("TD2 Ex 2 — boys and girls", "st.prop", f"""
+<p>p = 0.52 boys, n = 400, with replacement.</p>
+{ex(f"<b>1) Law of P̂:</b> n = 400 ≥ 30 ✓, np = 208 ≥ 5 ✓, n(1 − p) = 192 ≥ 5 ✓<br>P̂ ∼ N(0.52, 0.52×0.48/400 = 0.000624), σ<sub>P̂</sub> = √0.000624 ≈ <b>{td2_s:.4f}</b>")}
+{ex(f"<b>2a) boys between 50 % and 54 %:</b> z = ±0.02/{td2_s:.4f} ≈ ±{td2_z:.2f}<br>P(−{td2_z:.2f} ≤ Z ≤ {td2_z:.2f}) = 1 − 2P(Z ≥ {td2_z:.2f}) = 1 − 2×{f5(zt(td2_z))} = <b>{f5(td2_a)}</b>")}
+{ex(f"<b>2b) girls below 45 %</b> ⇔ boys <b>above 55 %</b>: P(P̂ &gt; 0.55) = P(Z &gt; 0.03/{td2_s:.4f}) = P(Z &gt; {td2_zb:.2f}) = <b>{f5(td2_b)}</b>")}
+{trap("Q 2b is about <b>girls</b> but P̂ counts <b>boys</b>: translate first (girls &lt; 45 % ⇔ boys &gt; 55 %). Or use p<sub>girls</sub> = 0.48, same answer.")}"""),
+
+ L("Chapter 2 — one-page cheat sheet", "st.mean", f"""
+{html_table(["", "Mean X̄", "Variance S²", "Proportion P̂"], [
+ ["Expectation", "μ", "σ² (unbiased)", "p"],
+ ["Variance", "σ²/n", "≃ 2σ⁴/(n−1) if X normal", "p(1−p)/n"],
+ ["Law used", "N(0,1) or t(n−1): decision table", "(n−1)S²/σ² ∼ χ²(n−1), X normal", "N(p, p(1−p)/n) if n≥30, np≥5, n(1−p)≥5"],
+ ["Table", "Z or t", "χ²", "Z"]])}
+{heart("Three laws of Chapter 1, three uses in Chapter 2: <b>Z</b> for means and proportions, <b>t</b> for small samples with unknown σ², <b>χ²</b> for variances.")}"""),
+]
+
+chapters[-1:-1] = [
+ {"id": "s1", "num": 7, "title": "Ch2 · Sampling basics", "lessons": c2a},
+ {"id": "s2", "num": 8, "title": "Ch2 · Distribution of the mean X̄", "lessons": c2b},
+ {"id": "s3", "num": 9, "title": "Ch2 · Variance S² & proportion P̂", "lessons": c2c},
+ {"id": "s4", "num": 10, "title": "Ch2 · TD2 solved", "lessons": c2d},
+]
+chapters[-1]["num"] = 11
+topics.update({"st.samp": "Sampling methods & vocabulary", "st.mean": "Sampling distribution of X̄",
+               "st.var2": "Sampling distribution of S²", "st.prop": "Sampling distribution of P̂"})
+
+for t, ch, ls, q, a, w in [
+ ("st.samp", "s1", 0, "4 reasons to sample instead of a census?", "infinite population · cost · destructive test · speed", "I-C-D-F"),
+ ("st.samp", "s1", 1, "Simple random sampling?", "every individual has the same probability of being selected", ""),
+ ("st.samp", "s1", 2, "Number of samples of size n from N: with / without replacement?", "N<sup>n</sup> / A<sup>n</sup><sub>N</sub> = N!/(N−n)!", ""),
+ ("st.samp", "s1", 2, "Exhaustif = with or without replacement?", "without replacement (sans remise)", "you exhaust the population"),
+ ("st.samp", "s1", 3, "Formula of s²?", "s² = 1/(n − 1) Σ(x<sub>i</sub> − x̄)²", "n − 1!"),
+ ("st.mean", "s2", 0, "E(X̄) and Var(X̄)?", "E = μ, Var = σ²/n", ""),
+ ("st.mean", "s2", 1, "4 students (8, 3, 6, 11), n = 2 with replacement: E(X̄), Var(X̄)?", "7 and 4.25 (= 8.5/2)", ""),
+ ("st.mean", "s2", 2, "When do we use Student for X̄?", "n &lt; 30, X normal, σ² unknown → (X̄−μ)/(s/√n) ∼ t(n−1)", "Small and unknown → t"),
+ ("st.mean", "s2", 2, "n ≥ 30, σ² unknown: law of (X̄ − μ)/(s/√n)?", "N(0, 1)", ""),
+ ("st.mean", "s2", 2, "n &lt; 30 and X not normal?", "law of X̄ unknown, no result", ""),
+ ("st.var2", "s3", 0, "E(S²)? What does it mean?", "E(S²) = σ² → S² is an unbiased estimator of σ²", ""),
+ ("st.var2", "s3", 0, "Theorem for S² (X normal)?", "(n − 1)S²/σ² ∼ χ²(n − 1)", ""),
+ ("st.var2", "s3", 0, "Var(S²) if X normal?", "≃ 2σ⁴/(n − 1)", ""),
+ ("st.prop", "s3", 2, "E(P̂), Var(P̂)?", "p and p(1 − p)/n", ""),
+ ("st.prop", "s3", 2, "Conditions for P̂ normal?", "n ≥ 30, np ≥ 5, n(1 − p) ≥ 5", ""),
+ ("st.mean", "s4", 0, "TD2 Ex1: law of X̄ (μ = 12, σ = 3, n = 100)?", "N(12, 0.09), σ<sub>X̄</sub> = 0.3", ""),
+]:
+    cards.append({"id": f"sc{len(cards)}", "t": t, "src": ch, "ls": ls, "lab": 0, "ans": a, "q": q, "code": None, "out": None, "why": w})
+
+add("st.samp", "Avec remise is also called…", "non exhaustif", ["exhaustif", "stratifié", "systématique"], "Avec remise = non exhaustif; sans remise = exhaustif.")
+add("st.samp", "Population N = 5, samples of size 3 with replacement. How many samples?", "125", ["60", "10", "15"], "N<sup>n</sup> = 5³ = 125. (60 = A³₅ without replacement.)")
+add("st.samp", "Population N = 5, samples of size 3 without replacement (ordered). How many?", "60", ["125", "10", "15"], "A³₅ = 5!/2! = 60.")
+add("st.samp", "Which is NOT a reason to sample?", "the population is very small", ["the test is destructive", "the population is infinite", "to save cost"], "Reasons: infinite, cost, destructive, speed.")
+add("st.samp", "In simple random sampling…", "every individual has the same probability of selection", ["the analyst picks representative people", "only the first n individuals are taken", "individuals are chosen by age"], "")
+add("st.samp", "A parameter is computed on…", "the population", ["one sample", "all samples", "the table"], "μ, σ², p are parameters.")
+add("st.samp", "The sample variance s² divides the sum of squares by…", "n − 1", ["n", "n + 1", "√n"], "That makes S² unbiased.")
+add("st.mean", "E(X̄) = ?", "μ<sub>X</sub>", ["μ<sub>X</sub>/n", "σ²<sub>X</sub>/n", "0"], "")
+add("st.mean", "Var(X̄) = ?", "σ²<sub>X</sub>/n", ["σ²<sub>X</sub>/√n", "σ²<sub>X</sub>", "σ<sub>X</sub>/n"], "")
+add("st.mean", "σ = 3, n = 100. Standard deviation of X̄?", "0.3", ["0.09", "0.03", "3"], "3/√100.")
+add("st.mean", "4 students (8, 3, 6, 11), n = 2 with replacement: Var(X̄)?", f"{VXb:g}", [f"{var4:g}", "2.125", "7"], "σ²/n = 8.5/2.")
+add("st.mean", "n = 50, X any law, σ² unknown. Law of (X̄ − μ)/(s/√n)?", "N(0, 1)", ["t(49)", "χ²(49)", "unknown"], "n ≥ 30: s replaces σ and stays normal.")
+add("st.mean", "n = 15, X normal, σ² = 9 known. Law of (X̄ − μ)/(σ/√n)?", "N(0, 1)", ["t(14)", "t(15)", "χ²(14)"], "σ² known → N(0,1) even for small n.")
+add("st.mean", "n = 12, X normal, σ² unknown. Law of (X̄ − μ)/(s/√n)?", "t(11)", ["t(12)", "N(0, 1)", "χ²(11)"], "Small and unknown → t, dl = n − 1.")
+add("st.mean", "n = 10, X not normal, σ² known. Law of X̄?", "unknown (no result)", ["N(μ, σ²/10)", "t(9)", "χ²(9)"], "n &lt; 30 requires X normal.")
+add("st.mean", "X ∼ N(170, 25), n = 25. P(X̄ ≥ 172)?", f"{e1_p:.3f}", ["0.345", "0.977", "0.655"], "Var(X̄) = 1 → z = 2. (0.345 = forgot to divide by √n: z = 0.4.)")
+add("st.mean", "μ = 185, n = 36, s² = 40. P(X̄ ≥ 187)?", f"{e2_p:.3f}", ["0.035", "0.971", "0.376"], f"z = 2/√(40/36) = {e2_z:.2f}.")
+add("st.mean", "X normal, μ = 185, n = 20, s² = 60. P(X̄ ≥ 188)?", "0.05", ["0.025", "0.10", "0.95"], "t(19), t = 3/√3 ≈ 1.73 → column 0.05.")
+add("st.mean", "TD2 Ex1 (μ = 12, σ = 3, n = 100): P(X̄ &gt; 12.5)?", f5(td1_a), [f5(1 - td1_a), f5(zt(.17)), f5(zt(.56))], "z = 0.5/0.3 = 1.67.")
+add("st.mean", "TD2 Ex1: P(12.5 ≤ X̄ ≤ 12.9)?", f5(td1_b), [f5(zt(td1_za)), f5(1 - td1_b), f5(zt(td1_zb))], "P(Z ≥ 1.67) − P(Z ≥ 3).")
+add("st.var2", "E(S²) = ?", "σ²<sub>X</sub>", ["σ²<sub>X</sub>/n", "(n − 1)σ²", "s²"], "S² is unbiased.")
+add("st.var2", "If X ∼ N(μ, σ²), (n − 1)S²/σ² follows…", "χ²(n − 1)", ["χ²(n)", "t(n − 1)", "N(0, 1)"], "")
+add("st.var2", "X ∼ N(175, 100), n = 51. P(S² ≤ 112.66)?", f"{v_p:.2f}", ["0.25", "0.50", "0.90"], "Y = 50×112.66/100 = 56.33 ∼ χ²(50); P(Y ≥ 56.33) = 0.25.")
+add("st.var2", "X normal, σ² = 20, n = 11. Var(S²) ≃ ?", "80", ["40", "800", "4"], "2σ⁴/(n − 1) = 2×400/10.")
+add("st.prop", "Var(P̂) = ?", "p(1 − p)/n", ["p(1 − p)", "np(1 − p)", "p/n"], "")
+add("st.prop", "Which is NOT a condition for P̂ ≈ normal?", "p ≥ 0.5", ["n ≥ 30", "np ≥ 5", "n(1 − p) ≥ 5"], "")
+add("st.prop", "p = 0.03, n = 100. Can we use the normal approximation?", "No, np = 3 &lt; 5", ["Yes, n ≥ 30", "Yes, always", "No, n &lt; 30"], "All three conditions must hold.")
+add("st.prop", "Nails (p = 0.03, n = 300): P(0.02 ≤ P̂ ≤ 0.035)?", f"{pr_p:.3f}", ["0.459", "0.151", "0.305"], "1 − P(Z ≥ 1.02) − P(Z ≥ 0.51).")
+add("st.prop", "TD2 Ex2 (p = 0.52, n = 400): σ of P̂?", f"{td2_s:.4f}", ["0.000624", "0.0012", "0.2496"], "√(0.52×0.48/400).")
+add("st.prop", "TD2 Ex2: P(0.50 ≤ P̂ ≤ 0.54)?", f5(td2_a), [f5(zt(td2_z)), f5(1 - zt(td2_z)), f5(2 * zt(td2_z))], "1 − 2P(Z ≥ 0.80).")
+add("st.prop", "TD2 Ex2: P(girls &lt; 45 %)?", f5(td2_b), [f5(1 - td2_b), f5(zt(2.8)), f5(zt(1.0))], "Girls &lt; 45 % ⇔ boys &gt; 55 % → z = 0.03/0.025 = 1.2.")
+for stmt, ans, why in [
+ ("Le tirage avec remise est appelé tirage exhaustif.", False, "Avec remise = <b>non</b> exhaustif."),
+ ("Avec remise, le nombre d'échantillons de taille n est Nⁿ.", True, ""),
+ ("E(X̄) = μ<sub>X</sub>.", True, ""),
+ ("Var(X̄) = σ²<sub>X</sub>/√n.", False, "Var(X̄) = σ²/<b>n</b>; it's the standard deviation that is σ/√n."),
+ ("Si n ≥ 30, la loi de X̄ est approximativement normale quelle que soit la loi de X.", True, "Central Limit Theorem."),
+ ("Si n &lt; 30, X normale et σ² inconnue, (X̄ − μ)/(s/√n) suit une loi de Student à n dl.", False, "n − 1 dl."),
+ ("Si n &lt; 30, X normale et σ² connue, (X̄ − μ)/(σ/√n) ∼ N(0, 1).", True, ""),
+ ("S² est un estimateur sans biais de σ².", True, "E(S²) = σ²."),
+ ("Si X est normale, (n − 1)S²/σ² suit une loi du Khi-deux à n dl.", False, "n − 1 dl."),
+ ("Var(P̂) = p(1 − p)/n.", True, ""),
+ ("P̂ suit approximativement une loi normale dès que n ≥ 30.", False, "Also need np ≥ 5 and n(1 − p) ≥ 5."),
+ ("s² = (1/n) Σ (x<sub>i</sub> − x̄)².", False, "Divide by n − 1."),
+]:
+    add("st.vf", f"<b>Vrai ou Faux ?</b><br>{stmt}", "Vrai" if ans else "Faux", ["Faux" if ans else "Vrai"], why or "Course formula.")
+
+tree = {"w": 500, "h": 230, "items": [
+ ["box", 180, 5, 140, 40, "n ≥ 30 ?", "blue"],
+ ["arrow", 220, 45, 110, 80, "green", "yes"], ["arrow", 290, 45, 380, 80, "red", "no"],
+ ["box", 20, 82, 190, 50, "N(0,1)", "green", "σ or s, X any law"],
+ ["box", 300, 82, 170, 40, "X normal ?", "blue"],
+ ["arrow", 340, 122, 300, 160, "red", "no"], ["arrow", 430, 122, 450, 160, "green", "yes"],
+ ["box", 220, 162, 120, 50, "unknown", "red", "no result"],
+ ["box", 370, 162, 125, 60, "σ² known ?", "orange", "yes → N(0,1) · no → t(n−1)"]]}
+boards += [
+ B("st8", "s2", "st.mean", "Which law for X̄? The decision tree", [
+   S("Two formulas first: the mean of X bar is mu, and its variance is sigma squared over n.",
+     ["h", "E(X̄) = μ   Var(X̄) = σ²/n"],
+     ["w", "standard error σ(X̄) = σ / {r:√n}"],
+     ["sticky", "averages are n times\nless spread", "y"],
+     TRY("σ² = 16, n = 64. Standard deviation of X̄?", "0.5", ["0.25", "2", "4"], "σ/√n = 4/8.")),
+   S("Now the decision tree. Two questions: is n at least thirty, and is sigma squared known.",
+     ["h", "Decision tree"],
+     ["dia", tree],
+     ["w", "dl of Student = {r:n − 1}"],
+     ["sticky", "Small and unknown → t", "p"],
+     TRY("n = 12, X normal, σ² unknown?", "t(11)", ["t(12)", "N(0,1)", "unknown"], "Small and unknown → t with n − 1 dl.")),
+ ]),
+ B("st9", "s3", "st.var2", "S² and P̂ in 2 formulas", [
+   S("For the variance, the trick is to multiply by n minus one and divide by sigma squared: you get a chi-square.",
+     ["h", "S² → χ²"],
+     ["w", "E(S²) = σ²  (unbiased)"],
+     ["w", "{r:(n − 1)S² / σ² ∼ χ²(n − 1)}   if X normal"],
+     ["w", "n = 51, σ² = 100: P(S² ≤ 112.66) = P(Y ≤ 56.33) = 1 − 0.25 = {g:0.75}"]),
+   S("For a proportion: mean p, variance p times one minus p over n, normal if three conditions hold.",
+     ["h", "P̂ → normal"],
+     ["w", "P̂ ∼ N( p , {r:p(1 − p)/n} )"],
+     ["w", "if {b:n ≥ 30}, {b:np ≥ 5}, {b:n(1 − p) ≥ 5}"],
+     ["sticky", "check the 3 conditions\non your copy!", "y"],
+     TRY("p = 0.52, n = 400. Var(P̂)?", "0.000624", ["0.2496", "0.0013", "0.025"], "0.52×0.48/400.")),
+ ]),
+]
+
+missions[-2:-2] = [
+ {"title": "Ch2 · Sampling & the mean X̄", "sub": "vocabulary, E/Var of X̄, decision table, examples", "tasks": [
+   {"k": "read", "label": "Read sampling basics", "ch": "s1", "from": 0, "to": 3},
+   {"k": "read", "label": "Read distribution of X̄", "ch": "s2", "from": 0, "to": 3},
+   {"k": "boards", "label": "Teacher mode: decision tree", "ids": ["st8"]},
+   {"k": "quiz", "label": "Quiz: 12 questions", "pick": {"ts": ["st.samp", "st.mean"]}, "n": 12, "pass": .7},
+   {"k": "cards", "label": "Flashcards: 8 cards", "chs": ["s1", "s2"], "n": 8}]},
+ {"title": "Ch2 · S², P̂ and TD2", "sub": "χ² for variances, normal for proportions", "tasks": [
+   {"k": "read", "label": "Read S² and P̂", "ch": "s3", "from": 0, "to": 3},
+   {"k": "boards", "label": "Teacher mode: S² and P̂", "ids": ["st9"]},
+   {"k": "read", "label": "Read TD2 solved", "ch": "s4", "from": 0, "to": 2},
+   {"k": "quiz", "label": "Quiz: 12 questions", "pick": {"ts": ["st.var2", "st.prop", "st.mean"]}, "n": 12, "pass": .7}]},
+]
+
 content = {
  "meta": {"id": "stats", "name": "Statistical Inference", "icon": "🔔", "type": "theory",
           "examFormat": "Written test · Normal, χ², Student · tables provided",
-          "color": "purple", "description": "Ch. 1 — Normal, Chi-square and Student laws (TEK-UP)"},
- "examWeights": {"ch1": .2, "ch2": .3, "ch3": .2, "ch4": .2, "ch5": .1, "tables": .001},
+          "color": "purple", "description": "Ch.1 Normal, χ², Student · Ch.2 Sampling distributions (TEK-UP)"},
+ "examWeights": {"ch1": .1, "ch2": .15, "ch3": .1, "ch4": .1, "ch5": .05, "s1": .1, "s2": .2, "s3": .15, "s4": .05, "tables": .001},
  "mockCount": 30,
  "topics": topics, "chapters": chapters, "cards": cards, "mcq": mcq, "boards": boards, "missions": missions,
 }
